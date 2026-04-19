@@ -15,6 +15,7 @@ export interface User {
 export interface AuthContextType {
   user: User | null;
   signUp: (data: signupProps) => Promise<void>;
-  // signin: (data: signupProps) => Promise<void>;
+  signIn: (data: signupProps) => Promise<void>;
+  updateUser: (userData: Partial<User>) => Promise<void>;
   isLoading: boolean;
 }

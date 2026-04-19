@@ -9,16 +9,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   // fetch users profile
-//   const fetchUserProfile = async (userId: string): Promise<User | null> => {
-//     try {
-
-//         const {data,error}=await supabase.from("")
-
-//     } catch (err) {
-//       console.error("Error in fetching userprofile");
-//       return null;
-//     }
-//   };
 
   //signUp
   async function signUp(formData: signupProps): Promise<void> {
@@ -47,8 +37,69 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   }
 
+  //   signIn
+  async function signIn(formData: signupProps): Promise<void> {
+    try {
+      setIsLoading(true);
+      const { data: response, error } = await supabase.auth.signInWithPassword({
+        email: formData.email,
+        password: formData.password,
+      });
+
+      if (error) throw error;
+
+      if (response.user) {
+        setUser({
+          id: response.user.id,
+          email: response.user.email || "",
+          name: "",
+          username: "",
+        });
+        // console.log("Signed In");
+      }
+    } catch (err) {
+      console.error("SignIn failed: ", err);
+      throw err;
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  //   update user
+  const updateUser = async (userData: Partial<User>) => {
+    if (!user) return;
+
+    try {
+      const updateData: any = {};
+      if (userData.name !== undefined) updateData.name = userData.name;
+      if (userData.username !== undefined)
+        updateData.username = userData.username;
+      if (userData.profileImage !== undefined)
+        updateData.profile_image_uri = userData.profileImage;
+      if (userData.onBoardingComplete !== undefined)
+        updateData.onboarding_complete = userData.onBoardingComplete;
+
+      const { error, data } = await supabase
+        .from("profiles")
+        .update(updateData)
+        .eq("id", user.id)
+        .select()
+        .maybeSingle();
+      if (error) throw error;
+
+      //   if (data) {
+      //     const profile = await fetchUserProfile(data?.id);
+      //     setUser(profile);
+      //   }
+    } catch (err) {
+      throw err;
+    }
+  };
+
   return (
-    <AuthContext.Provider value={{ user, signUp, isLoading }}>
+    <AuthContext.Provider
+      value={{ user, signUp, signIn, updateUser, isLoading }}
+    >
       {children}
     </AuthContext.Provider>
   );

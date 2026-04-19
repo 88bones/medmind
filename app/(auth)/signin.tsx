@@ -1,8 +1,10 @@
 import { COLORS } from "@/constant/colors";
+import { useAuth } from "@/context/AuthContext";
 import { signupProps } from "@/types/types";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import {
+  ActivityIndicator,
   Alert,
   KeyboardAvoidingView,
   Platform,
@@ -16,6 +18,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function SignIn() {
   const router = useRouter();
+  const { signIn, isLoading } = useAuth();
 
   const [data, setData] = useState<signupProps>({
     email: "",
@@ -33,7 +36,13 @@ export default function SignIn() {
     if (!data.email || !data.password) {
       Alert.alert("Error", "Please fill in all fields.");
     }
-    router.push("/(tabs)");
+
+    try {
+      await signIn(data);
+      router.push("/(tabs)");
+    } catch (err) {
+      Alert.alert("Error", "Failed to sign in. Please try again.");
+    }
   };
 
   return (
@@ -70,7 +79,11 @@ export default function SignIn() {
             />
 
             <TouchableOpacity style={styles.button} onPress={handleSignIn}>
-              <Text style={styles.buttonText}>Sign In</Text>
+              {isLoading ? (
+                <ActivityIndicator size={24} color={COLORS.light} />
+              ) : (
+                <Text style={styles.buttonText}>Sign In</Text>
+              )}
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -78,13 +91,13 @@ export default function SignIn() {
               onPress={() => router.push("/(auth)/signup")}
             >
               <Text style={styles.linkButtonText}>
-                Don't have an account?{" "}
+                Don't have an account?
                 <Text style={styles.linkText}>Sign Up</Text>
               </Text>
             </TouchableOpacity>
           </View>
         </View>
-      </SafeAreaView>{" "}
+      </SafeAreaView>
     </KeyboardAvoidingView>
   );
 }

@@ -5,7 +5,7 @@ export default function OnBoardingScreen() {
   return (
     <SafeAreaView edges={["top", "bottom"]}>
       <View>
-        {" "}
+     
         <Text>On Boaridng</Text>
       </View>
     </SafeAreaView>
