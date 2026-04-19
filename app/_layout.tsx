@@ -1,10 +1,11 @@
+import { AuthProvider, useAuth } from "@/context/AuthContext";
 import { Stack, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 
 function RouteGuard() {
   const router = useRouter();
 
-  const [user, setUser] = useState<boolean>(false);
+  const { user } = useAuth();
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
@@ -28,5 +29,9 @@ function RouteGuard() {
 }
 
 export default function RootLayout() {
-  return <RouteGuard />;
+  return (
+    <AuthProvider>
+      <RouteGuard />
+    </AuthProvider>
+  );
 }

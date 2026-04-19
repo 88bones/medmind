@@ -1,0 +1,13 @@
+import { Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+
+export default function OnBoardingScreen() {
+  return (
+    <SafeAreaView edges={["top", "bottom"]}>
+      <View>
+        {" "}
+        <Text>On Boaridng</Text>
+      </View>
+    </SafeAreaView>
+  );
+}

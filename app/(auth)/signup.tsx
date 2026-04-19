@@ -1,8 +1,10 @@
 import { COLORS } from "@/constant/colors";
+import { useAuth } from "@/context/AuthContext";
 import { signupProps } from "@/types/types";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import {
+  ActivityIndicator,
   Alert,
   KeyboardAvoidingView,
   Platform,
@@ -22,6 +24,8 @@ export default function SignUp() {
     password: "",
   });
 
+  const { signUp, isLoading } = useAuth();
+
   const handleChange = (field: keyof signupProps, value: string) => {
     setData((prev) => ({
       ...prev,
@@ -32,13 +36,19 @@ export default function SignUp() {
   const handleSignUp = async () => {
     if (!data.email || !data.password) {
       Alert.alert("Error", "Please fill in all fields.");
+      return;
     }
 
     if (data.password.length < 6) {
       Alert.alert("Error", "Passwords must be atleast 6 characters.");
+      return;
     }
-
-    router.push("/(auth)/signin");
+    try {
+      await signUp(data);
+      router.push("/(auth)/onBoarding");
+    } catch (err) {
+      Alert.alert("Error", "Failed to signup");
+    }
   };
 
   return (
@@ -75,7 +85,11 @@ export default function SignUp() {
             />
 
             <TouchableOpacity style={styles.button} onPress={handleSignUp}>
-              <Text style={styles.buttonText}>Sign Up</Text>
+              {isLoading ? (
+                <ActivityIndicator size={24} color={COLORS.light} />
+              ) : (
+                <Text style={styles.buttonText}>Sign Up</Text>
+              )}
             </TouchableOpacity>
 
             <TouchableOpacity

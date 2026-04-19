@@ -3,6 +3,7 @@ import { signupProps } from "@/types/types";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import {
+  Alert,
   KeyboardAvoidingView,
   Platform,
   StyleSheet,
@@ -21,6 +22,20 @@ export default function SignIn() {
     password: "",
   });
 
+  const handleChange = (field: keyof signupProps, value: string) => {
+    setData((prev) => ({
+      ...prev,
+      [field]: value,
+    }));
+  };
+
+  const handleSignIn = async () => {
+    if (!data.email || !data.password) {
+      Alert.alert("Error", "Please fill in all fields.");
+    }
+    router.push("/(tabs)");
+  };
+
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === "android" ? "height" : "padding"}
@@ -38,6 +53,8 @@ export default function SignIn() {
               keyboardType="email-address"
               autoComplete="email"
               autoCapitalize="none"
+              value={data.email}
+              onChangeText={(text) => handleChange("email", text)}
               style={styles.input}
             />
             <Text style={styles.formlabel}>Password</Text>
@@ -47,11 +64,13 @@ export default function SignIn() {
               autoComplete="password"
               secureTextEntry
               autoCapitalize="none"
+              value={data.password}
+              onChangeText={(text) => handleChange("password", text)}
               style={styles.input}
             />
 
-            <TouchableOpacity style={styles.button}>
-              <Text style={styles.buttonText}>Sign Up</Text>
+            <TouchableOpacity style={styles.button} onPress={handleSignIn}>
+              <Text style={styles.buttonText}>Sign In</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
