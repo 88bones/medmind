@@ -97,7 +97,7 @@ export default function SignUp() {
               onPress={() => router.push("/(auth)/signin")}
             >
               <Text style={styles.linkButtonText}>
-                Already have an account?{" "}
+                Already have an account?
                 <Text style={styles.linkText}>Sign In</Text>
               </Text>
             </TouchableOpacity>

@@ -10,6 +10,20 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   // fetch users profile
 
+  // const fetchUserProfile = async (userId: string): Promise<User | null> => {
+  //   try {
+
+  //     await supabase.from
+
+  //     return{
+
+  //     }
+  //   } catch (err) {
+  //     console.error("Error fetching profiles: ", err);
+  //     return null;
+  //   }
+  // };
+
   //signUp
   async function signUp(formData: signupProps): Promise<void> {
     try {
